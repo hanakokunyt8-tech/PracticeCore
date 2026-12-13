@@ -51,8 +51,10 @@ public class Menus implements Listener {
     private ItemStack filler() {
         ItemStack it = new ItemStack(Material.BLUE_STAINED_GLASS_PANE);
         ItemMeta m = it.getItemMeta();
-        m.setDisplayName(" ");
-        it.setItemMeta(m);
+        if (m != null) {
+            m.setDisplayName(" ");
+            it.setItemMeta(m);
+        }
         return it;
     }
 
@@ -118,11 +120,11 @@ public class Menus implements Listener {
             }
             pl.kits.saveLayout(u, k, m);
             pl.msg(p, "&aLayout saved for " + PracticeCore.c(k.name()));
-            Bukkit.getScheduler().runTask(pl, p::closeInventory);
+            Bukkit.getScheduler().runTask(pl, (Runnable) p::closeInventory);
         } else if (raw == 50) {
             pl.kits.resetLayout(u, k);
             pl.msg(p, "&7Layout reset.");
-            Bukkit.getScheduler().runTask(pl, () -> openEditor(p, k));
+            Bukkit.getScheduler().runTask(pl, (Runnable) () -> openEditor(p, k));
         }
     }
 
@@ -162,18 +164,18 @@ public class Menus implements Listener {
             Kits.Kit k = pl.kits.kits.get(a.substring(4));
             if (k == null) return;
             if (h.type.equals("select_queue")) {
-                Bukkit.getScheduler().runTask(pl, () -> {
+                Bukkit.getScheduler().runTask(pl, (Runnable) () -> {
                     p.closeInventory();
                     pl.duels.joinQueue(p, k);
                 });
             } else if (h.type.equals("select_edit")) {
-                Bukkit.getScheduler().runTask(pl, () -> openEditor(p, k));
+                Bukkit.getScheduler().runTask(pl, (Runnable) () -> openEditor(p, k));
             }
         } else if (a.startsWith("set:")) {
             String key = a.substring(4);
             pl.settings.toggle(p.getUniqueId(), key);
             if (key.equals("day_time")) pl.applyTime(p);
-            Bukkit.getScheduler().runTask(pl, () -> openSettings(p));
+            Bukkit.getScheduler().runTask(pl, (Runnable) () -> openSettings(p));
         }
     }
 
