@@ -1,0 +1,48 @@
+prefix: "&b[Practice] &7"
+
+# Set with /practice setspawn and /practice setarena <name> <1|2>
+# arenas:
+#   arena1:
+#     1: (location of player 1)
+#     2: (location of player 2)
+
+# Item syntax:  MATERIAL amount=N ench=name:level,name:level potion=POTION_TYPE
+kits:
+  sword:
+    name: "&bSword"
+    icon: DIAMOND_SWORD
+    armor:
+      - "DIAMOND_HELMET ench=protection:2,unbreaking:3"
+      - "DIAMOND_CHESTPLATE ench=protection:2,unbreaking:3"
+      - "DIAMOND_LEGGINGS ench=protection:2,unbreaking:3"
+      - "DIAMOND_BOOTS ench=protection:2,unbreaking:3"
+    items:
+      0: "DIAMOND_SWORD ench=sharpness:2,unbreaking:3"
+      1: "GOLDEN_APPLE amount=8"
+      2: "ENDER_PEARL amount=8"
+  nodebuff:
+    name: "&cNoDebuff"
+    icon: SPLASH_POTION
+    armor:
+      - "DIAMOND_HELMET ench=protection:3,unbreaking:3"
+      - "DIAMOND_CHESTPLATE ench=protection:3,unbreaking:3"
+      - "DIAMOND_LEGGINGS ench=protection:3,unbreaking:3"
+      - "DIAMOND_BOOTS ench=protection:3,unbreaking:3"
+    items:
+      0: "DIAMOND_SWORD ench=sharpness:3,unbreaking:3"
+      1: "ENDER_PEARL amount=16"
+      2: "SPLASH_POTION potion=SWIFTNESS"
+    # fills every empty slot (0-35) with this item
+    fill: "SPLASH_POTION potion=STRONG_HEALING"
+  axe:
+    name: "&6Axe"
+    icon: DIAMOND_AXE
+    armor:
+      - "IRON_HELMET"
+      - "IRON_CHESTPLATE"
+      - "IRON_LEGGINGS"
+      - "IRON_BOOTS"
+    items:
+      0: "DIAMOND_AXE ench=sharpness:1"
+      1: "SHIELD"
+      2: "GOLDEN_APPLE amount=4"

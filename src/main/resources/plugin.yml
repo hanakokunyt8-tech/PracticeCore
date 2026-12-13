@@ -1,0 +1,21 @@
+name: PracticeCore
+version: 1.0.0
+main: dev.practice.core.PracticeCore
+api-version: '1.21'
+description: Practice PvP core - lobby, queues, duels, parties, kit editor, settings
+commands:
+  party:
+    description: Party commands
+    usage: /party <create|invite|accept|leave|kick|list>
+  duel:
+    description: Challenge a player or accept a challenge
+    usage: /duel <player> <kit> | /duel accept <player>
+  spawn:
+    description: Go to the lobby spawn
+  practice:
+    description: Admin commands
+    usage: /practice <setspawn|setarena|reload>
+    permission: practice.admin
+permissions:
+  practice.admin:
+    default: op
